@@ -1,15 +1,17 @@
 """QWED-UCP: Verification for Universal Commerce Protocol transactions."""
 
-from qwed_ucp.core import UCPVerifier, UCPVerificationResult
+from qwed_ucp.core import UCPVerifier, UCPVerificationResult, GuardResult, TrustStatus
 from qwed_ucp.guards import (
-    MoneyGuard, StateGuard, DiscountGuard, CurrencyGuard,
-    RefundGuard, TipGuard, FeeGuard, AttestationGuard
+    MoneyGuard, StateGuard, SchemaGuard, LineItemsGuard,
+    DiscountGuard, CurrencyGuard, RefundGuard, TipGuard,
+    FeeGuard, AttestationGuard,
 )
 
 __all__ = [
-    "UCPVerifier", "UCPVerificationResult",
-    "MoneyGuard", "StateGuard", "DiscountGuard", "CurrencyGuard",
-    "RefundGuard", "TipGuard", "FeeGuard", "AttestationGuard"
+    "UCPVerifier", "UCPVerificationResult", "GuardResult", "TrustStatus",
+    "MoneyGuard", "StateGuard", "SchemaGuard", "LineItemsGuard",
+    "DiscountGuard", "CurrencyGuard", "RefundGuard", "TipGuard",
+    "FeeGuard", "AttestationGuard",
 ]
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
