@@ -1,5 +1,5 @@
 # Source: QWED Universal Commerce Protocol Auditor
-FROM python:3.14.6-slim
+FROM python:3.15.3-slim
 
 # Prevent python from writing pyc files to disc
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -14,6 +14,7 @@ ENV PYTHONPATH=/app/src
 COPY --from=ghcr.io/astral-sh/uv:0.11.29 /uv /usr/local/bin/uv
 
 WORKDIR /app
+# .dockerignore keeps the context to the package, its lock and the entrypoint.
 COPY . /app
 # Dependency install is locked and script-free:
 #   --locked            asserts uv.lock matches pyproject.toml (fails otherwise)
